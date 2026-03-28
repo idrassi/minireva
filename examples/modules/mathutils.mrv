@@ -1,0 +1,21 @@
+--[[
+minireva
+Copyright (c) 2026 Mounir IDRASSI
+Licensed under the MIT License. See LICENSE file in the project root for full license information.
+]]
+
+function add(a, b)
+    return a + b
+end
+
+function sum(arr)
+    local s = 0
+    for i = 1, 10 do
+        if i <= 3 then
+            s = s + arr[i]
+        end
+    end
+    return s
+end
+
+return {add = add, sum = sum}

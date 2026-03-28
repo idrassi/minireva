@@ -1,0 +1,24 @@
+/*
+minireva
+Copyright (c) 2026 Mounir IDRASSI
+Licensed under the MIT License. See LICENSE file in the project root for full license information.
+*/
+
+package main
+
+import (
+    "minireva/runtime"
+)
+
+func main() {
+    defer runtime.HandlePanic()
+    runtime.PushStackFrame("../testdata/golden/hello.mrv", "<module>")
+    defer runtime.PopStackFrame()
+    runtime.SetLocation("../testdata/golden/hello.mrv", 0, 0)
+    runtime.SetLocation("../testdata/golden/hello.mrv", 7, 0)
+    var message runtime.Value = runtime.String("Hello, World!")
+    _ = message
+    runtime.SetLocation("../testdata/golden/hello.mrv", 8, 0)
+    runtime.BuiltinPrint([]runtime.Value{message})
+}
+

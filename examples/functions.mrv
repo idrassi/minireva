@@ -1,0 +1,47 @@
+--[[
+minireva
+Copyright (c) 2026 Mounir IDRASSI
+Licensed under the MIT License. See LICENSE file in the project root for full license information.
+]]
+
+-- Functions and conditionals example
+
+local a = 10
+local b = 20
+
+function max(x, y)
+    if x > y then
+        return x
+    else
+        return y
+    end
+end
+
+function greet(name)
+    local greeting = "Hello, " .. name .. "!"
+    print(greeting)
+end
+
+local result = max(a, b)
+print(result)
+
+greet("Minireva")
+
+-- Test conditionals with different values
+local num = 42
+if num > 50 then
+    print("greater than 50")
+else
+    if num > 30 then
+        print("greater than 30 but not 50")
+    else
+        print("30 or less")
+    end
+end
+
+-- Test logical operators
+local flag = true
+local other = false
+if flag and not other then
+    print("flag is true and other is false")
+end

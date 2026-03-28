@@ -1,0 +1,31 @@
+--[[
+minireva
+Copyright (c) 2026 Mounir IDRASSI
+Licensed under the MIT License. See LICENSE file in the project root for full license information.
+]]
+
+-- Test Phase 1 features
+local x = 10
+
+print(#x)
+
+ -- Test # length operator
+local arr = {1, 2, 3, 4, 5}
+print("array length: " .. #arr)
+print("string length: " .. #"hello")
+
+print(#arr)
+
+ -- Test break
+local i = 1
+local sum = 0
+while i <= 100 do
+    if i > 5 then
+        break
+    end
+    sum = sum + i
+    i = i + 1
+end
+print("sum 1..5 = " .. sum)
+
+print("Phase 1 complete!")

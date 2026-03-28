@@ -1,0 +1,36 @@
+/*
+minireva
+Copyright (c) 2026 Mounir IDRASSI
+Licensed under the MIT License. See LICENSE file in the project root for full license information.
+*/
+
+package main
+
+import (
+    "minireva/runtime"
+)
+
+func main() {
+    defer runtime.HandlePanic()
+    runtime.PushStackFrame("../testdata/golden/functions.mrv", "<module>")
+    defer runtime.PopStackFrame()
+    runtime.SetLocation("../testdata/golden/functions.mrv", 0, 0)
+    // function add declared
+    runtime.SetLocation("../testdata/golden/functions.mrv", 11, 0)
+    var result runtime.Value = runtime.FirstValue(mrv_add(runtime.Integer(10), runtime.Integer(20)))
+    _ = result
+    runtime.SetLocation("../testdata/golden/functions.mrv", 12, 0)
+    runtime.BuiltinPrint([]runtime.Value{result})
+}
+
+func mrv_add(a runtime.Value, b runtime.Value) runtime.Value {
+    runtime.PushStackFrame("../testdata/golden/functions.mrv", "add")
+    defer runtime.PopStackFrame()
+    runtime.SetLocation("../testdata/golden/functions.mrv", 7, 0)
+    _ = a
+    _ = b
+    runtime.SetLocation("../testdata/golden/functions.mrv", 8, 0)
+    return runtime.Add(a, b)
+    return runtime.Nil
+}
+

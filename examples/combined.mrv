@@ -1,0 +1,53 @@
+--[[
+minireva
+Copyright (c) 2026 Mounir IDRASSI
+Licensed under the MIT License. See LICENSE file in the project root for full license information.
+]]
+
+-- Combined example: tables/arrays, loops, modules, require
+local greet = require("modules/greeter.mrv")
+print(greet)
+
+local math = require("modules/mathutils.mrv")
+local result = math.add(10, 20)
+print("10 + 20 = " .. result)
+
+-- Table/arrays with positional entries
+local arr = {10, 20, 30}
+print("arr[1] = " .. arr[1])
+print("arr[2] = " .. arr[2])
+print("arr[3] = " .. arr[3])
+
+-- Modify array element
+arr[2] = 99
+print("arr[2] after set = " .. arr[2])
+
+-- Table with keyed fields
+local person = {name = "Alice", age = 30}
+print("name = " .. person["name"])
+print("age = " .. person["age"])
+
+-- While loop
+local i = 1
+local count = 0
+while i <= 5 do
+    count = count + i
+    i = i + 1
+end
+print("while sum 1..5 = " .. count)
+
+-- Numeric for loop
+local sum = 0
+for i = 1, 10 do
+    sum = sum + i
+end
+print("for sum 1..10 = " .. sum)
+
+-- For loop with step
+local evens = 0
+for i = 2, 10, 2 do
+    evens = evens + i
+end
+print("even sum 2,4,6,8,10 = " .. evens)
+
+print("All features working!")

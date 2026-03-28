@@ -1,0 +1,46 @@
+/*
+minireva
+Copyright (c) 2026 Mounir IDRASSI
+Licensed under the MIT License. See LICENSE file in the project root for full license information.
+*/
+
+package main
+
+import (
+    "minireva/runtime"
+)
+
+func main() {
+    defer runtime.HandlePanic()
+    runtime.PushStackFrame("../testdata/golden/control_flow.mrv", "<module>")
+    defer runtime.PopStackFrame()
+    runtime.SetLocation("../testdata/golden/control_flow.mrv", 0, 0)
+    runtime.SetLocation("../testdata/golden/control_flow.mrv", 7, 0)
+    var x runtime.Value = runtime.Integer(10)
+    _ = x
+    runtime.SetLocation("../testdata/golden/control_flow.mrv", 8, 0)
+    if runtime.IsTruthy(runtime.Bool(runtime.Greater(x, runtime.Integer(5)))) {
+        runtime.BuiltinPrint([]runtime.Value{runtime.String("big")})
+    } else {
+        runtime.BuiltinPrint([]runtime.Value{runtime.String("small")})
+    }
+    runtime.SetLocation("../testdata/golden/control_flow.mrv", 14, 0)
+    var _mrv_i_ctrl_1 runtime.Value = runtime.Integer(1)
+    var _mrv_i_step_1 runtime.Value = runtime.Integer(1)
+    var _mrv_i_end_1 runtime.Value = runtime.Integer(3)
+    for {
+    	if runtime.Less(_mrv_i_step_1, runtime.Number(0)) {
+    		if runtime.Less(_mrv_i_ctrl_1, _mrv_i_end_1) { break }
+    	} else {
+    		if runtime.Greater(_mrv_i_ctrl_1, _mrv_i_end_1) { break }
+    	}
+    	i := _mrv_i_ctrl_1; _ = i
+        runtime.BuiltinPrint([]runtime.Value{i})
+    	_mrv_i_ctrl_1 = runtime.Add(_mrv_i_ctrl_1, _mrv_i_step_1)
+    }
+    runtime.SetLocation("../testdata/golden/control_flow.mrv", 18, 0)
+    for runtime.IsTruthy(runtime.Bool(runtime.Greater(x, runtime.Integer(0)))) {
+        x = runtime.Sub(x, runtime.Integer(1))
+    }
+}
+
